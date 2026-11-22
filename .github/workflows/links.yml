@@ -1,0 +1,41 @@
+# Confere toda segunda-feira se há links quebrados no site no ar.
+# Se achar algum, abre (ou atualiza) uma issue "Links quebrados no site". Não bloqueia nada.
+name: Links quebrados
+on:
+  schedule:
+    - cron: "0 10 * * 1"   # segunda, 7h de Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lista de páginas (home, guia e imóveis do sitemap)
+        id: paginas
+        run: |
+          urls=$(curl -fsSL https://chapadaoimoveis.com.br/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | tr '\n' ' ')
+          echo "urls=https://chapadaoimoveis.com.br/ https://chapadaoimoveis.com.br/guia/ $urls" >> "$GITHUB_OUTPUT"
+      - name: Conferir links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # wa.me, Instagram e Facebook bloqueiam robôs: ficam de fora para não dar alarme falso
+          args: >-
+            --no-progress --max-concurrency 4 --timeout 30 --max-retries 2
+            --accept 200..=299,403,429
+            --exclude 'wa\.me' --exclude 'api\.whatsapp\.com' --exclude 'instagram\.com'
+            --exclude 'facebook\.com' --exclude 'fb\.me' --exclude 'connect\.facebook\.net'
+            --exclude 'fonts\.googleapis\.com' --exclude 'fonts\.gstatic\.com'
+            --exclude 'static\.cloudflareinsights\.com' --exclude 'workers\.dev'
+            ${{ steps.paginas.outputs.urls }}
+          output: ./lychee/relatorio.md
+          fail: false
+      - name: Abrir issue se houver link quebrado
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Links quebrados no site
+          content-filepath: ./lychee/relatorio.md
+          labels: links
