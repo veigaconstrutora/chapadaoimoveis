@@ -14,7 +14,7 @@ jobs:
       - name: Reduzir fotos grandes
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
-          find fotos -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -size +500k -print0 |
+          find fotos -path fotos/min -prune -o -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -size +500k -print0 |
             xargs -0 -r -n1 mogrify -auto-orient -resize '1600x1600>' -strip -quality 80
       - name: Salvar
         run: |
