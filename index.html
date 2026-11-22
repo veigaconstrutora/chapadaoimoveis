@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapadão Imóveis · Marcio Veiga</title>
-<meta name="description" content="Casas, terrenos e apartamentos em Chapadão do Sul, Costa Rica, Paraíso das Águas e Figueirão. Corretor Marcio Veiga, CRECI-MS 14735. Simulação de financiamento e MCMV.">
+<title>Imóveis à venda em Chapadão do Sul/MS · Casas e terrenos | Chapadão Imóveis</title>
+<meta name="description" content="Casas e terrenos à venda em Chapadão do Sul/MS e região (Costa Rica, Paraíso das Águas e Figueirão). Corretor Marcio Veiga, CRECI-MS 14735. Simulação de financiamento e MCMV.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://chapadaoimoveis.com.br/">
@@ -18,11 +18,12 @@
 <meta property="og:site_name" content="Chapadão Imóveis">
 <meta property="og:url" content="https://chapadaoimoveis.com.br/">
 <meta property="og:title" content="Chapadão Imóveis · Venda, aluguel e construção">
-<meta property="og:description" content="Casas, terrenos e apartamentos em Chapadão do Sul, Costa Rica, Paraíso das Águas e Figueirão. Avaliação gratuita e simulação MCMV.">
+<meta property="og:description" content="Casas e terrenos em Chapadão do Sul, Costa Rica, Paraíso das Águas e Figueirão. Avaliação gratuita e simulação MCMV.">
 <meta property="og:image" content="https://chapadaoimoveis.com.br/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://chapadaoimoveis.com.br/#corretor","name":"Chapadão Imóveis · Marcio Veiga","alternateName":"Marcio dos Santos Veiga","description":"Corretor de imóveis e construtor em Chapadão do Sul/MS: casas e terrenos à venda, avaliação gratuita e simulação de financiamento (MCMV).","url":"https://chapadaoimoveis.com.br/","logo":"https://chapadaoimoveis.com.br/icon-512.png","image":"https://chapadaoimoveis.com.br/og-image.png","telephone":"+55 67 99683-6202","address":{"@type":"PostalAddress","addressLocality":"Chapadão do Sul","addressRegion":"MS","addressCountry":"BR"},"areaServed":[{"@type":"City","name":"Chapadão do Sul"},{"@type":"City","name":"Costa Rica"},{"@type":"City","name":"Paraíso das Águas"},{"@type":"City","name":"Figueirão"}],"identifier":{"@type":"PropertyValue","propertyID":"CRECI-MS","value":"14735"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@
     --verde:#1f4d3a; --verde-esc:#143528; --verde-claro:#e8f0ea;
     --ouro:#c8963e; --ouro-claro:#f6ecd9;
     --texto:#1d2420; --suave:#5c6862; --linha:#e3e7e4; --fundo:#fbfaf7; --branco:#fff;
-    --zap:#1faa59; --raio:16px;
+    --zap:#178545; --ouro-esc:#8a5a00; --raio:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -51,12 +52,14 @@
   nav.menu a:hover{color:var(--verde)}
   .topo-dir{display:flex;gap:8px;align-items:center}
   .btn-fav-topo{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);background:var(--branco);display:grid;place-items:center;cursor:pointer}
-  .btn-fav-topo b{position:absolute;top:-4px;right:-4px;background:var(--ouro);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 4px}
+  .btn-fav-topo b{position:absolute;top:-4px;right:-4px;background:var(--ouro);color:var(--verde-esc);font-weight:700;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 4px}
   .btn-fav-topo b.on{display:grid}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;border-radius:999px;padding:12px 22px;border:0;cursor:pointer;transition:transform .15s,background .15s}
   .btn:active{transform:scale(.97)}
   .btn-zap{background:var(--zap);color:#fff}
-  .btn-zap:hover{background:#178a48}
+  .btn-zap:hover{background:#0f6b36}
+  :focus-visible{outline:3px solid var(--ouro-esc);outline-offset:2px}
+  .hero :focus-visible,footer :focus-visible,.chat-topo :focus-visible,.sim-res :focus-visible{outline-color:var(--ouro)}
   .btn-verde{background:var(--verde);color:#fff}
   .btn-contorno{background:var(--branco);color:var(--verde);border:1px solid var(--linha)}
   .btn-sm{padding:11px 16px;font-size:14px;min-height:44px}
@@ -88,7 +91,7 @@
   .capt-in{position:relative;z-index:1;padding:52px 0 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
   .capt-lista{display:grid;gap:10px;margin-top:6px}
   .capt-lista span{display:flex;gap:10px;align-items:center;font-size:16px;color:rgba(255,255,255,.9)}
-  .capt-lista i{flex:0 0 24px;height:24px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;font-weight:700}
+  .capt-lista i{flex:0 0 24px;height:24px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--verde-esc);font-weight:700}
   .capt-form{background:var(--branco);color:var(--texto);border-radius:22px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
   .capt-form h3{font-family:Fraunces,serif;font-size:22px;color:var(--verde);margin-bottom:4px}
   .capt-form p{font-size:14px;color:var(--suave);margin-bottom:14px}
@@ -98,7 +101,7 @@
   .vant div{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:20px}
   .vant b{display:block;font-size:16px;color:var(--verde);margin:10px 0 4px}
   .vant span{font-size:14px;color:var(--suave)}
-  .vant .n{width:36px;height:36px;border-radius:10px;background:var(--ouro-claro);color:var(--ouro);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:18px}
+  .vant .n{width:36px;height:36px;border-radius:10px;background:var(--ouro-claro);color:var(--ouro-esc);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:18px}
   @media(max-width:860px){.vant{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.vant{grid-template-columns:1fr}}
   .embreve{grid-column:1/-1;background:var(--branco);border:1px solid var(--linha);border-radius:24px;padding:36px 24px;text-align:center}
@@ -118,7 +121,7 @@
   .chat.aberto{display:flex}
   @media(max-width:520px){.chat{right:12px;left:12px;width:auto;bottom:84px;height:calc(100vh - 110px)}}
   .chat-topo{background:var(--verde);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-  .chat-topo .av{width:40px;height:40px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700}
+  .chat-topo .av{width:40px;height:40px;border-radius:50%;background:var(--ouro);color:var(--verde-esc);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700}
   .chat-topo b{display:block;font-size:15px}
   .chat-topo small{font-size:12px;opacity:.8}
   .chat-topo button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer}
@@ -158,14 +161,16 @@
   .chip.ativo{background:var(--verde);border-color:var(--verde);color:#fff}
 
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
-  .card{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer}
+  .card{position:relative;background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer}
+  .card-link{display:flex;flex-direction:column;flex:1;color:inherit}
+  .card-link:focus-visible{outline-offset:-4px}
   .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,53,40,.1)}
   .foto{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--verde-claro)}
   .foto svg,.foto img{width:100%;height:100%;display:block;object-fit:cover}
   .tag{position:absolute;top:12px;left:12px;background:var(--branco);color:var(--verde);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
-  .tag.aluguel{background:var(--ouro);color:#fff}
+  .tag.aluguel{background:var(--ouro);color:var(--verde-esc)}
   .tag2{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:4px 9px;border-radius:999px}
-  .fav{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);border:0;display:grid;place-items:center;cursor:pointer}
+  .fav{position:absolute;z-index:2;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);border:0;display:grid;place-items:center;cursor:pointer}
   .fav svg{width:19px;height:19px}
   .fav.on svg{fill:#d64545;stroke:#d64545}
   .card-corpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -220,13 +225,13 @@
   @media(max-width:860px){.duas{grid-template-columns:1fr}}
 
   .sobre-box{background:var(--branco);border:1px solid var(--linha);border-radius:24px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-  .avatar{width:110px;height:110px;border-radius:50%;background:var(--verde);display:grid;place-items:center;font-family:Fraunces,serif;font-size:40px;color:var(--ouro)}
+  .avatar{width:110px;height:110px;border-radius:50%;background:var(--verde);object-fit:cover;display:block;border:4px solid var(--ouro);box-shadow:0 0 0 4px var(--verde-claro)}
   .sobre-box h2{font-family:Fraunces,serif;font-size:28px;color:var(--verde);margin-bottom:4px}
-  .creci{font-size:13px;color:var(--ouro);font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+  .creci{font-size:13px;color:var(--ouro-esc);font-weight:700;letter-spacing:.04em;margin-bottom:10px}
   .sobre-box p{color:var(--suave);margin-bottom:10px}
   .cidades{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .cidades span{background:var(--verde-claro);color:var(--verde);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
-  @media(max-width:640px){.sobre-box{grid-template-columns:1fr;padding:24px}.avatar{width:80px;height:80px;font-size:30px}}
+  @media(max-width:640px){.sobre-box{grid-template-columns:1fr;padding:24px}.avatar{width:88px;height:88px}}
 
   footer{background:var(--verde-esc);color:rgba(255,255,255,.75);padding:40px 0 100px;font-size:14px}
   .rod{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
@@ -236,7 +241,7 @@
   .rod-fim{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:18px;font-size:12px}
   @media(max-width:760px){.rod{grid-template-columns:1fr}}
 
-  .zap-flut{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 8px 24px rgba(31,170,89,.45)}
+  .zap-flut{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 8px 24px rgba(23,133,69,.45)}
 
   /* Página do imóvel (janela) */
   .modal{position:fixed;inset:0;z-index:50;background:rgba(10,20,15,.6);display:none;align-items:flex-end;justify-content:center}
@@ -244,7 +249,7 @@
   .modal-in{background:var(--fundo);width:100%;max-width:880px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}
   @media(min-width:760px){.modal{align-items:center}.modal-in{border-radius:22px}}
   .fechar{position:sticky;top:12px;float:right;margin:12px 12px -52px 0;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-  .galeria{position:relative;aspect-ratio:16/10;background:var(--verde-claro)}
+  .galeria{position:relative;aspect-ratio:16/10;background:var(--verde-claro);touch-action:pan-y}
   .galeria svg,.galeria img{width:100%;height:100%;object-fit:cover;display:block}
   .gal-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px}
   .gal-btn.esq{left:12px}.gal-btn.dir{right:12px}
@@ -267,16 +272,16 @@
 
 <header>
   <div class="wrap topo">
-    <a href="#" class="marca">
+    <a href="/" class="marca">
       <div class="marca-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8963e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
-      <div><div class="marca-nome">Chapadão Imóveis</div><div class="marca-sub">MARCIO VEIGA · CRECI-MS <span class="creci-num"></span></div></div>
+      <div><div class="marca-nome">Chapadão Imóveis</div><div class="marca-sub">MARCIO VEIGA · CRECI-MS <span class="creci-num">14735</span></div></div>
     </a>
     <nav class="menu">
       <a href="#imoveis">Imóveis</a><a href="#simulador">Simulador</a><a href="#construtora">Construa</a><a href="#anuncie">Anuncie</a><a href="#sobre">Sobre</a>
     </nav>
     <div class="topo-dir">
       <button class="btn-fav-topo" id="btnFavTopo" aria-label="Favoritos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f4d3a" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.8 1.4-1.7 3-2.8 5-2.8 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg><b id="favCont">0</b></button>
-      <a class="btn btn-zap btn-sm zap-link" data-msg="Olá Marcio! Vim pelo site chapadaoimoveis.com.br" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span>WhatsApp</span></a>
+      <a class="btn btn-zap btn-sm zap-link" data-msg="Olá Marcio! Vim pelo site chapadaoimoveis.com.br" href="https://wa.me/5567996836202?text=Ol%C3%A1%20Marcio!%20Vim%20pelo%20site%20chapadaoimoveis.com.br" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span>WhatsApp</span></a>
     </div>
   </div>
 </header>
@@ -316,7 +321,7 @@
       <div><span class="n">1</span><b>Avaliação gratuita</b><span>Preço justo de mercado para vender mais rápido, sem compromisso.</span></div>
       <div><span class="n">2</span><b>Vitrine própria</b><span>Página com fotos, detalhes e simulação de parcela para o comprador.</span></div>
       <div><span class="n">3</span><b>Comprador com crédito</b><span>Atendo quem financia pelo MCMV e pelos bancos e ajudo com a simulação.</span></div>
-      <div><span class="n">4</span><b>Segurança</b><span>Cuido da negociação e da documentação até a escritura. CRECI-MS <span class="creci-num"></span>.</span></div>
+      <div><span class="n">4</span><b>Segurança</b><span>Cuido da negociação e da documentação até a escritura. CRECI-MS <span class="creci-num">14735</span>.</span></div>
     </div>
   </div>
 </section>
@@ -324,7 +329,7 @@
 <div class="hero" id="inicio">
   <div class="wrap hero-in">
     <span class="selo">Chapadão do Sul · Costa Rica · Paraíso das Águas · Figueirão</span>
-    <h1>Seu próximo imóvel está <em>mais perto</em> do que você imagina.</h1>
+    <h1>Seu próximo imóvel em Chapadão do Sul está <em>mais perto</em> do que você imagina.</h1>
     <p>Comprar, alugar, financiar pelo Minha Casa Minha Vida ou construir do zero, com um corretor que conhece cada bairro da região.</p>
     <form class="busca" id="buscaHero">
       <div class="seg" id="segNeg"><button type="button" data-v="Venda" class="ativo">Comprar</button><button type="button" data-v="Aluguel">Alugar</button></div>
@@ -397,7 +402,7 @@
         <div class="sim-bloco" id="cIdade" hidden><strong>Pela idade de quem é mais velho, o prazo fica curto demais.</strong><br>Incluir alguém mais novo no financiamento, como o cônjuge ou um filho, pode resolver. Fale com a gente que mostramos a opção para o seu caso.</div>
         <div class="sim-bloco" id="cPronta" hidden><strong>Se preferir uma casa pronta</strong><br>Sem fase de obra, a parcela cheia começa no primeiro mês: <b id="rProntaParc"></b> em até <b id="rProntaPrazo"></b>.</div>
         <div class="sim-avisos" id="rAvisos"></div>
-        <a class="btn btn-zap" id="simZap" href="#" target="_blank" rel="noopener" style="width:100%">Quero a simulação oficial</a>
+        <a class="btn btn-zap" id="simZap" href="https://wa.me/5567996836202" target="_blank" rel="noopener" style="width:100%">Quero a simulação oficial</a>
       </div>
     </div>
   </div>
@@ -408,7 +413,7 @@
     <div>
       <h2>Não achou o que procura? A gente constrói.</h2>
       <p>Com a construtora Marcio dos Santos Veiga Ltda, você tem um único responsável do terreno à entrega das chaves, inclusive pelo Minha Casa, Minha Vida.</p>
-      <a class="btn btn-zap zap-link" data-construtora="1" data-msg="Olá! Tenho interesse em construir uma casa." href="#" target="_blank" rel="noopener">Quero construir</a>
+      <a class="btn btn-zap zap-link" data-construtora="1" data-msg="Olá! Tenho interesse em construir uma casa." href="https://wa.me/5567996836202?text=Ol%C3%A1!%20Tenho%20interesse%20em%20construir%20uma%20casa." target="_blank" rel="noopener">Quero construir</a>
     </div>
     <div class="lista">
       <div class="item"><div class="item-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f4d3a" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><div><b>Projeto sob medida</b><span>Planta pensada para o seu terreno e o seu orçamento.</span></div></div>
@@ -446,10 +451,10 @@
 <section id="sobre" style="padding-top:0">
   <div class="wrap">
     <div class="sobre-box">
-      <div class="avatar">MV</div>
+      <picture><source srcset="/img/marcio-220.webp" type="image/webp"><img class="avatar" src="/guia/marcio.jpg" alt="Foto de Marcio dos Santos Veiga, corretor de imóveis" width="110" height="110" loading="lazy" decoding="async"></picture>
       <div>
         <h2>Marcio dos Santos Veiga</h2>
-        <div class="creci">CORRETOR DE IMÓVEIS · CRECI-MS <span class="creci-num"></span></div>
+        <div class="creci">CORRETOR DE IMÓVEIS · CRECI-MS <span class="creci-num">14735</span></div>
         <p>Corretor e construtor, acompanho você do primeiro contato até a entrega das chaves, seja para comprar, vender, alugar, financiar ou construir.</p>
         <div class="cidades"><span>Chapadão do Sul</span><span>Costa Rica</span><span>Paraíso das Águas</span><span>Figueirão</span></div>
       </div>
@@ -462,7 +467,7 @@
     <div class="rod">
       <div>
         <h4>Chapadão Imóveis</h4>
-        Marcio dos Santos Veiga · Corretor de Imóveis CRECI-MS <span class="creci-num"></span><br>
+        Marcio dos Santos Veiga · Corretor de Imóveis CRECI-MS <span class="creci-num">14735</span><br>
         Marcio dos Santos Veiga Ltda · Construtora<br>
         WhatsApp: (67) 99683-6202
       </div>
@@ -476,7 +481,7 @@
         <h4>Atendimento</h4>
         <a href="#anuncie">Anunciar meu imóvel</a>
         <a href="#construtora">Construir</a>
-        <a class="zap-link" data-msg="Olá Marcio! Vim pelo site." href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="zap-link" data-msg="Olá Marcio! Vim pelo site." href="https://wa.me/5567996836202?text=Ol%C3%A1%20Marcio!%20Vim%20pelo%20site." target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
     </div>
     <div class="rod-fim">© <span id="ano"></span> Chapadão Imóveis · Chapadão do Sul, MS · Os preços e a disponibilidade podem mudar sem aviso.</div>
@@ -487,11 +492,11 @@
 <button class="chat-btn" id="chatBtn" aria-label="Abrir atendimento"><span class="pt"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span id="chatBtnTxt">Atendimento</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Atendimento">
   <div class="chat-topo"><div class="av">MV</div><div><b>Atendimento Marcio Veiga</b><small>Responde em minutos no WhatsApp</small></div><button id="chatFechar" aria-label="Fechar">×</button></div>
-  <div class="chat-corpo" id="chatCorpo"></div>
+  <div class="chat-corpo" id="chatCorpo" role="log" aria-live="polite"></div>
   <form class="chat-entrada off" id="chatEntrada"><input id="chatInput" aria-label="Mensagem" placeholder="Digite aqui…" autocomplete="off"><button type="submit" aria-label="Enviar">➤</button></form>
 </div>
 
-<div class="modal" id="modal"><div class="modal-in" id="modalIn"></div></div>
+<div class="modal" id="modal"><div class="modal-in" id="modalIn" role="dialog" aria-modal="true" aria-labelledby="modalTitulo"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -503,6 +508,7 @@
    ============================================================ */
 const PADRAO_CONFIG = { whatsapp:"5567996836202", creci:"14735", modo_captacao:false, video_vsl:"",
   cidades:["Chapadão do Sul","Costa Rica","Paraíso das Águas","Figueirão"] };
+document.addEventListener("error",e=>{ const t=e.target; if(t&&t.tagName==="IMG"&&t.dataset.orig){ const o=t.dataset.orig; delete t.dataset.orig; t.removeAttribute("srcset"); t.removeAttribute("sizes"); t.src=o; } },true);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const ytOk=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/[\w\-?=&\/.%]+$/.test(String(u||""));
 const fotoOk=u=>/^(\/fotos\/|https:\/\/)[^"'<>\s]+$/.test(String(u||""));
@@ -568,7 +574,15 @@ function ilustracao(im){
   if(im.tipo==="Apartamento") return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><circle cx="80" cy="70" r="28" fill="${b}" opacity=".5"/><rect x="130" y="60" width="140" height="210" rx="6" fill="${a}"/>${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<rect x="${148+c*42}" y="${78+r*36}" width="26" height="22" rx="3" fill="${bg}" opacity=".9"/>`).join("")).join("")}<rect x="0" y="268" width="400" height="32" fill="${a}" opacity=".25"/></svg>`;
   return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${bg}"/><circle cx="320" cy="70" r="30" fill="${b}" opacity=".55"/><path d="M0 250 Q200 225 400 250 V300 H0Z" fill="${a}" opacity=".22"/><path d="M110 150 L200 85 L290 150Z" fill="${b}"/><rect x="125" y="148" width="150" height="102" fill="${a}"/><rect x="185" y="190" width="30" height="60" rx="3" fill="${bg}"/><rect x="142" y="170" width="28" height="24" rx="3" fill="${bg}"/><rect x="230" y="170" width="28" height="24" rx="3" fill="${bg}"/><circle cx="70" cy="215" r="26" fill="${a}" opacity=".5"/><rect x="67" y="225" width="6" height="28" fill="${a}" opacity=".6"/></svg>`;
 }
-const fotoHTML=(im,i=0)=> im.fotos&&im.fotos.length ? `<img src="${esc(im.fotos[i])}" alt="${esc(im.titulo)}" loading="lazy">` : ilustracao(im);
+/* Fotos leves geradas pelo Action em /fotos/min/ (webp 480 e 1200 px). Se faltar, volta para a original. */
+const minDe=(f,w)=>{ const m=/^\/fotos\/([^\/]+)\.[a-z0-9]+$/i.exec(f); return m?`/fotos/min/${m[1]}-${w}.webp`:""; };
+function fotoHTML(im,i=0,sizes="(max-width: 640px) 100vw, 360px",lazy=true){
+  if(!(im.fotos&&im.fotos.length)) return ilustracao(im);
+  const f=im.fotos[i], a=minDe(f,480);
+  const set=a?` srcset="${esc(a)} 480w, ${esc(minDe(f,1200))} 1200w" sizes="${sizes}" data-orig="${esc(f)}"`:"";
+  return `<img src="${esc(f)}"${set} alt="${esc(im.titulo)}${im.fotos.length>1?` - foto ${i+1}`:""}" width="1200" height="900"${lazy?' loading="lazy"':""} decoding="async">`;
+}
+const SIZES_GAL="(max-width: 880px) 100vw, 880px";
 
 const ic={
   quarto:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M7 10V7h10v3"/></svg>',
@@ -635,9 +649,9 @@ function render(){
     if(im.vagas) c.push(`<span>${ic.vaga}${im.vagas} vaga${im.vagas>1?"s":""}</span>`);
     if(im.area) c.push(`<span>${ic.area}${im.area} m²</span>`);
     return `<article class="card" data-cod="${im.cod}">
+      <a class="card-link" href="/imovel/${im.cod.toLowerCase()}/">
       <div class="foto">${fotoHTML(im)}
         <span class="tag ${im.negocio==="Aluguel"?"aluguel":""}">${im.negocio}</span>
-        <button class="fav ${favs.includes(im.cod)?"on":""}" data-fav="${im.cod}" aria-label="Favoritar">${ic.cor}</button>
         ${im.status&&im.status!=="Disponível"?`<span class="tag2" style="background:#b3261e">${esc(im.status)}</span>`:im.video?'<span class="tag2">▶ Vídeo</span>':im.fotos.length>1?`<span class="tag2">${im.fotos.length} fotos</span>`:""}
       </div>
       <div class="card-corpo">
@@ -646,13 +660,17 @@ function render(){
         <div class="local">${ic.pin}${esc(im.bairro)} · ${esc(im.cidade)}</div>
         <div class="carac">${c.join("")}</div>
         <div class="cod">CÓD. ${im.cod}</div>
-      </div></article>`;
+      </div></a>
+      <button class="fav ${favs.includes(im.cod)?"on":""}" data-fav="${im.cod}" aria-label="${favs.includes(im.cod)?"Tirar dos favoritos":"Salvar nos favoritos"}" aria-pressed="${favs.includes(im.cod)}">${ic.cor}</button></article>`;
   }).join("");
 }
 
 $("grade").addEventListener("click",e=>{
-  const f=e.target.closest("[data-fav]"); if(f){e.stopPropagation(); alternarFav(f.dataset.fav); return;}
-  const c=e.target.closest(".card"); if(c) location.hash="imovel-"+c.dataset.cod.toLowerCase();
+  const f=e.target.closest("[data-fav]");
+  if(f){ e.preventDefault(); const cod=f.dataset.fav; alternarFav(cod); $("grade").querySelector(`[data-fav="${cod}"]`)?.focus(); return; }
+  const a=e.target.closest(".card-link"); if(!a) return;
+  if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return; // Ctrl/meio-clique abre a página do imóvel
+  e.preventDefault(); voltarFoco=a; location.hash="imovel-"+a.closest(".card").dataset.cod.toLowerCase();
 });
 ["fNeg","fCidade","fTipo","fQuartos","fPreco","fOrdem"].forEach(id=>$(id).addEventListener("change",()=>{ if(id==="fNeg")preencherPreco(); render(); }));
 $("fTexto").addEventListener("input",render);
@@ -684,9 +702,11 @@ function sac(valor,entrada,anos,jurosAno){
 }
 
 /* Página do imóvel */
-let galIdx=0, imAberto=null;
+let galIdx=0, imAberto=null, voltarFoco=null;
 function abrir(cod){
   const im=IMOVEIS.find(i=>i.cod.toLowerCase()===cod); if(!im){fechar();return;}
+  const reabrindo=$("modal").classList.contains("aberto")&&imAberto===im;
+  if(!$("modal").contains(document.activeElement)&&document.activeElement!==document.body) voltarFoco=document.activeElement;
   imAberto=im; galIdx=0;
   const n=(im.fotos&&im.fotos.length)||1;
   const det=[];
@@ -704,13 +724,13 @@ function abrir(cod){
   }
   $("modalIn").innerHTML=`
     <button class="fechar" aria-label="Fechar" onclick="fechar()">×</button>
-    <div class="galeria" id="gal">${fotoHTML(im,0)}
-      ${n>1?`<button class="gal-btn esq" onclick="gal(-1)">‹</button><button class="gal-btn dir" onclick="gal(1)">›</button><span class="gal-cont" id="galCont">1 / ${n}</span>`:""}
+    <div class="galeria" id="gal">${fotoHTML(im,0,SIZES_GAL,false)}
+      ${n>1?`<button class="gal-btn esq" aria-label="Foto anterior" onclick="gal(-1)">‹</button><button class="gal-btn dir" aria-label="Próxima foto" onclick="gal(1)">›</button><span class="gal-cont" id="galCont" aria-live="polite">1 / ${n}</span>`:""}
     </div>
     <div class="det">
       <div>
         <div class="cod">CÓD. ${im.cod} · ${esc(im.tipo)} para ${esc(im.negocio.toLowerCase())}${im.status&&im.status!=="Disponível"?` · <b style="color:#b3261e">${esc(im.status.toUpperCase())}</b>`:""}</div>
-        <h2>${esc(im.titulo)}</h2>
+        <h2 id="modalTitulo">${esc(im.titulo)}</h2>
         <div class="local" style="margin-top:6px">${ic.pin}${esc(im.bairro)} · ${esc(im.cidade)} - MS</div>
       </div>
       <div class="preco" style="font-size:30px">${brl(im.preco)}${im.negocio==="Aluguel"?" <small>/mês</small>":""}</div>
@@ -723,26 +743,51 @@ function abrir(cod){
         <a class="btn btn-contorno" href="${zap(msgVisita)}" target="_blank" rel="noopener">Agendar visita</a>
         <button class="btn btn-contorno" onclick="compartilhar()">Compartilhar</button>
       </div>
-      <button class="btn btn-contorno" onclick="alternarFav('${im.cod}');abrir('${im.cod.toLowerCase()}')">${favs.includes(im.cod)?"♥ Salvo nos favoritos":"♡ Salvar nos favoritos"}</button>
+      <button class="btn btn-contorno" id="modalFav" onclick="alternarFav('${im.cod}');abrir('${im.cod.toLowerCase()}');document.getElementById('modalFav').focus()">${favs.includes(im.cod)?"♥ Salvo nos favoritos":"♡ Salvar nos favoritos"}</button>
     </div>`;
   $("modalIn").querySelector("[data-sim]")?.addEventListener("click",ev=>{
     $("sTipo").value="pronta"; simular();
-    ev.preventDefault(); history.replaceState(null,"",location.pathname); $("modal").classList.remove("aberto"); document.body.classList.remove("travado"); $("simulador").scrollIntoView();
+    ev.preventDefault(); history.replaceState(null,"",location.pathname); voltarFoco=$("sTipo"); fecharModal(); $("simulador").scrollIntoView();
   });
-  $("modal").classList.add("aberto"); document.body.classList.add("travado"); $("modalIn").scrollTop=0;
+  if(n>1){ // arrastar a foto para o lado no celular
+    let x0=null; const g=$("gal");
+    g.addEventListener("touchstart",ev=>{ x0=ev.touches[0].clientX; },{passive:true});
+    g.addEventListener("touchend",ev=>{ if(x0===null) return; const dx=ev.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) gal(dx<0?1:-1); });
+  }
+  $("modal").classList.add("aberto"); document.body.classList.add("travado");
+  if(!reabrindo){ $("modalIn").scrollTop=0; $("modalIn").querySelector(".fechar").focus(); }
 }
 function gal(d){
-  const im=imAberto, n=im.fotos.length; galIdx=(galIdx+d+n)%n;
-  $("gal").querySelector("img").src=im.fotos[galIdx]; $("galCont").textContent=`${galIdx+1} / ${n}`;
+  const im=imAberto, n=im.fotos.length; if(n<2) return; galIdx=(galIdx+d+n)%n;
+  $("gal").querySelector("img").outerHTML=fotoHTML(im,galIdx,SIZES_GAL,false); $("galCont").textContent=`${galIdx+1} / ${n}`;
 }
-function fechar(){ $("modal").classList.remove("aberto"); document.body.classList.remove("travado"); if(location.hash.startsWith("#imovel-")) history.replaceState(null,"",location.pathname+"#imoveis"); }
+function fecharModal(){
+  if(!$("modal").classList.contains("aberto")) return;
+  $("modal").classList.remove("aberto"); document.body.classList.remove("travado");
+  let alvo=voltarFoco&&document.contains(voltarFoco)?voltarFoco:null;
+  if(!alvo&&imAberto) alvo=document.querySelector(`.card[data-cod="${imAberto.cod}"] .card-link`);
+  alvo?.focus(); voltarFoco=null;
+}
+function fechar(){ fecharModal(); if(location.hash.startsWith("#imovel-")) history.replaceState(null,"",location.pathname+"#imoveis"); }
 function compartilhar(){
   const im=imAberto, link=`https://${site}/imovel/${im.cod.toLowerCase()}/`;
   window.open(`https://wa.me/?text=${encodeURIComponent(`Olha esse imóvel: ${im.titulo} - ${brl(im.preco)}\n${link}`)}`,"_blank");
 }
 $("modal").addEventListener("click",e=>{ if(e.target.id==="modal") fechar(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") fechar(); });
-function rota(){ const h=location.hash.slice(1); if(h.startsWith("imovel-")) abrir(h.slice(7)); else if($("modal").classList.contains("aberto")) { $("modal").classList.remove("aberto"); document.body.classList.remove("travado"); } }
+document.addEventListener("keydown",e=>{
+  const aberto=$("modal").classList.contains("aberto");
+  if(e.key==="Escape"){ if(aberto) fechar(); else if($("chat").classList.contains("aberto")){ fecharChat(); $("chatBtn").focus(); } return; }
+  if(!aberto) return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ if(imAberto&&imAberto.fotos.length>1){ e.preventDefault(); gal(e.key==="ArrowLeft"?-1:1); } return; }
+  if(e.key==="Tab"){ // o foco fica dentro da janela do imóvel
+    const f=[...$("modalIn").querySelectorAll('a[href],button,iframe,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+    if(!f.length) return;
+    const ini=f[0], fim=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===ini||!$("modalIn").contains(document.activeElement))){ e.preventDefault(); fim.focus(); }
+    else if(!e.shiftKey&&(document.activeElement===fim||!$("modalIn").contains(document.activeElement))){ e.preventDefault(); ini.focus(); }
+  }
+});
+function rota(){ const h=location.hash.slice(1); if(h.startsWith("imovel-")) abrir(h.slice(7)); else fecharModal(); }
 window.addEventListener("hashchange",rota);
 
 /* Simulador: mesmo cálculo do simulador MCMV da construtora (veigaconstrutora.github.io/simulador-mcmv).
