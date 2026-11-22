@@ -499,22 +499,8 @@
    dados/imoveis.json -> lista de imóveis
    Abaixo ficam só os valores padrão, usados se os arquivos não carregarem.
    ============================================================ */
-const PADRAO_CONFIG = { whatsapp:"5567996836202", creci:"14735", modo_captacao:true, video_vsl:"",
+const PADRAO_CONFIG = { whatsapp:"5567996836202", creci:"14735", modo_captacao:false, video_vsl:"",
   cidades:["Chapadão do Sul","Costa Rica","Paraíso das Águas","Figueirão"] };
-const EXEMPLOS = [
-  { cod:"CS001", exemplo:true, titulo:"Casa 3 quartos com suíte e área gourmet", cidade:"Chapadão do Sul", bairro:"Jardim Paraíso", negocio:"Venda", tipo:"Casa", preco:420000, quartos:3, suites:1, banheiros:2, vagas:2, area:180, terreno:360, financia:true, fotos:[], cor:1,
-    descricao:"Casa ampla com sala integrada, cozinha planejada, área gourmet com churrasqueira e quintal gramado. Rua asfaltada, perto de escola e mercado." },
-  { cod:"CS002", exemplo:true, titulo:"Terreno de esquina pronto para construir", cidade:"Chapadão do Sul", bairro:"Parque União", negocio:"Venda", tipo:"Terreno", preco:115000, area:360, terreno:360, financia:true, fotos:[], cor:2,
-    descricao:"Terreno plano de esquina, com água e energia na rua. Ideal para construir pelo Minha Casa Minha Vida com a nossa construtora." },
-  { cod:"CR001", exemplo:true, titulo:"Casa 2 quartos, ideal para Minha Casa Minha Vida", cidade:"Costa Rica", bairro:"Centro", negocio:"Venda", tipo:"Casa", preco:235000, quartos:2, banheiros:1, vagas:1, area:62, terreno:250, financia:true, fotos:[], cor:3,
-    descricao:"Casa nova, pronta para morar, dentro das regras do MCMV. Aceita FGTS na entrada." },
-  { cod:"CS003", exemplo:true, titulo:"Apartamento 2 quartos mobiliado", cidade:"Chapadão do Sul", bairro:"Centro", negocio:"Aluguel", tipo:"Apartamento", preco:1800, quartos:2, banheiros:1, vagas:1, area:68, fotos:[], cor:4,
-    descricao:"Apartamento mobiliado no centro, com ar-condicionado nos quartos e vaga coberta. Condomínio incluso." },
-  { cod:"PA001", exemplo:true, titulo:"Casa ampla com quintal grande", cidade:"Paraíso das Águas", bairro:"Vila Nova", negocio:"Venda", tipo:"Casa", preco:298000, quartos:3, banheiros:2, vagas:2, area:140, terreno:450, financia:true, fotos:[], cor:5,
-    descricao:"Casa de 3 quartos em terreno grande, com espaço para piscina ou horta. Documentação em dia." },
-  { cod:"FG001", exemplo:true, titulo:"Casa 2 quartos perto do comércio", cidade:"Figueirão", bairro:"Centro", negocio:"Aluguel", tipo:"Casa", preco:1100, quartos:2, banheiros:1, vagas:1, area:70, fotos:[], cor:6,
-    descricao:"Casa simples e bem conservada, a duas quadras do comércio. Aceita pet." },
-];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const ytOk=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/[\w\-?=&\/.%]+$/.test(String(u||""));
 const fotoOk=u=>/^(\/fotos\/|https:\/\/)[^"'<>\s]+$/.test(String(u||""));
@@ -525,7 +511,7 @@ function normalizar(lista){
   return (Array.isArray(lista)?lista:[]).filter(i=>i && i.publicado!==false && i.titulo)
     .map((i,k)=>({...i, cod:fixCod(i.cod)||("IM"+String(k+1).padStart(3,"0")), video:ytOk(i.video)?i.video:"",
       preco:fixPreco(n(i.preco),i.negocio), quartos:n(i.quartos), suites:n(i.suites), banheiros:n(i.banheiros), vagas:n(i.vagas),
-      area:n(i.area), terreno:n(i.terreno), fotos:(Array.isArray(i.fotos)?i.fotos:[]).filter(fotoOk),
+      area:n(i.area)||(i.tipo==="Terreno"?n(i.terreno):0), terreno:n(i.terreno), fotos:(Array.isArray(i.fotos)?i.fotos:[]).filter(fotoOk),
       negocio:i.negocio||"Venda", tipo:i.tipo||"Casa", status:i.status||"Disponível", bairro:i.bairro||"",
       cor:(k%6)+1 })).reverse();
 }
@@ -535,11 +521,11 @@ async function carregarDados(){
       fetch("dados/config.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}),
       fetch("dados/imoveis.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();})]);
     return {cfg:{...PADRAO_CONFIG,...c}, lista:normalizar(i)};
-  }catch(e){ return {cfg:PADRAO_CONFIG, lista:EXEMPLOS}; }
+  }catch(e){ return {cfg:PADRAO_CONFIG, lista:[], erro:true}; }
 }
-carregarDados().then(d=>iniciarSite(d.cfg,d.lista));
+carregarDados().then(d=>iniciarSite(d.cfg,d.lista,d.erro));
 
-function iniciarSite(CFG,LISTA){
+function iniciarSite(CFG,LISTA,ERRO){
 const WHATSAPP = String(CFG.whatsapp||"").replace(/\D/g,"");
 const ZAP_CONSTRUTORA = String(CFG.whatsapp_construtora||"").replace(/\D/g,"") || WHATSAPP; // construção e simulações de obra
 const CRECI = CFG.creci||"";
@@ -612,10 +598,14 @@ let soFavs=false;
 function render(){
   const neg=$("fNeg").value, cid=$("fCidade").value, tipo=$("fTipo").value,
         q=+$("fQuartos").value, pmax=+$("fPreco").value, txt=$("fTexto").value.trim().toLowerCase(), ord=$("fOrdem").value;
-  const base = MODO_CAPTACAO ? IMOVEIS.filter(i=>!i.exemplo) : IMOVEIS;
+  const base = IMOVEIS;
   const semImoveis = base.length===0;
   document.querySelector(".filtros").classList.toggle("oculto",semImoveis);
   document.querySelector(".barra").classList.toggle("oculto",semImoveis);
+  if(ERRO){
+    $("grade").innerHTML=`<div class="embreve"><h3>Não foi possível carregar os imóveis</h3><p>Verifique a internet e tente novamente. Se preferir, fale comigo no WhatsApp.</p><button class="btn btn-zap" type="button" onclick="location.reload()">Tentar novamente</button></div>`;
+    return;
+  }
   if(semImoveis){
     $("grade").innerHTML=`<div class="embreve"><h3>Novos imóveis em breve</h3><p>Estou cadastrando os imóveis da região. Diga o que você procura e eu te aviso no WhatsApp assim que aparecer.</p><a class="btn btn-zap" href="#anuncie">Quero ser avisado</a></div>`;
     return;
@@ -627,7 +617,7 @@ function render(){
     (!soFavs||favs.includes(i.cod)));
   if(ord==="menor") lista.sort((a,b)=>a.preco-b.preco);
   if(ord==="maior") lista.sort((a,b)=>b.preco-a.preco);
-  if(ord==="area") lista.sort((a,b)=>(b.area||0)-(a.area||0));
+  if(ord==="area") lista.sort((a,b)=>(b.area||b.terreno||0)-(a.area||a.terreno||0));
   $("contador").textContent=`${lista.length} ${lista.length===1?"imóvel encontrado":"imóveis encontrados"}`;
   $("chipFav").classList.toggle("ativo",soFavs);
   if(!lista.length){
@@ -646,7 +636,7 @@ function render(){
       <div class="foto">${fotoHTML(im)}
         <span class="tag ${im.negocio==="Aluguel"?"aluguel":""}">${im.negocio}</span>
         <button class="fav ${favs.includes(im.cod)?"on":""}" data-fav="${im.cod}" aria-label="Favoritar">${ic.cor}</button>
-        ${im.status&&im.status!=="Disponível"?`<span class="tag2" style="background:#b3261e">${esc(im.status)}</span>`:im.exemplo?'<span class="tag2">Exemplo</span>':im.video?'<span class="tag2">▶ Vídeo</span>':im.fotos.length>1?`<span class="tag2">${im.fotos.length} fotos</span>`:""}
+        ${im.status&&im.status!=="Disponível"?`<span class="tag2" style="background:#b3261e">${esc(im.status)}</span>`:im.video?'<span class="tag2">▶ Vídeo</span>':im.fotos.length>1?`<span class="tag2">${im.fotos.length} fotos</span>`:""}
       </div>
       <div class="card-corpo">
         <div class="preco">${brl(im.preco)}${im.negocio==="Aluguel"?" <small>/mês</small>":""}</div>
@@ -667,6 +657,11 @@ $("fTexto").addEventListener("input",render);
 $("chipFav").onclick=()=>{soFavs=!soFavs;render();};
 $("btnFavTopo").onclick=()=>{soFavs=true;render();$("imoveis").scrollIntoView();};
 
+/* Sem imóvel para aluguel: some com as opções "Alugar" */
+if(!ERRO && !IMOVEIS.some(i=>i.negocio==="Aluguel")){
+  document.querySelectorAll('#segNeg [data-v="Aluguel"], [data-ir="Aluguel"]').forEach(el=>el.classList.add("oculto"));
+  [...$("fNeg").options].forEach(o=>{ if(o.value==="Aluguel") o.remove(); });
+}
 /* Busca do topo */
 let negHero="Venda";
 $("segNeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{negHero=b.dataset.v;$("segNeg").querySelectorAll("button").forEach(x=>x.classList.toggle("ativo",x===b));});
@@ -709,7 +704,6 @@ function abrir(cod){
     <button class="fechar" aria-label="Fechar" onclick="fechar()">×</button>
     <div class="galeria" id="gal">${fotoHTML(im,0)}
       ${n>1?`<button class="gal-btn esq" onclick="gal(-1)">‹</button><button class="gal-btn dir" onclick="gal(1)">›</button><span class="gal-cont" id="galCont">1 / ${n}</span>`:""}
-      ${im.exemplo?'<span class="tag2" style="left:12px;bottom:12px">Imóvel de exemplo</span>':""}
     </div>
     <div class="det">
       <div>
