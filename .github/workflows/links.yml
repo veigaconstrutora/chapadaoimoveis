@@ -32,10 +32,17 @@ jobs:
             ${{ steps.paginas.outputs.urls }}
           output: ./lychee/relatorio.md
           fail: false
-      - name: Abrir issue se houver link quebrado
+      - name: Procurar issue já aberta
+        id: aberta
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "n=$(gh issue list -R ${{ github.repository }} --label links --state open --json number -q '.[0].number' || true)" >> "$GITHUB_OUTPUT"
+      - name: Abrir (ou atualizar) issue se houver link quebrado
         if: steps.lychee.outputs.exit_code != 0
         uses: peter-evans/create-issue-from-file@v5
         with:
+          issue-number: ${{ steps.aberta.outputs.n }}
           title: Links quebrados no site
           content-filepath: ./lychee/relatorio.md
           labels: links
