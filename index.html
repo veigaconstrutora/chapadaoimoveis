@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imóveis à venda em Chapadão do Sul/MS · Casas e terrenos | Chapadão Imóveis</title>
 <meta name="description" content="Casas e terrenos à venda em Chapadão do Sul/MS e região (Costa Rica, Paraíso das Águas e Figueirão). Corretor Marcio Veiga, CRECI-MS 14735. Simulação de financiamento e MCMV.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.workers.dev https://cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://chapadaoimoveis.com.br/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -993,17 +993,54 @@ function finalizar(){
     ]);
   });
 }
-let ia=false, iaHist=[], iaOcupado=false;
-function modoIA(){ ia=true; iaHist=[]; botDiz("Pode perguntar! Sei tudo sobre os imóveis do site, financiamento e construção.",()=>{ entrada(true,"Escreva sua dúvida…"); addOpcoes([["Voltar ao início",()=>{ ia=false; menu(); }]]); }); }
+let ia=false, iaHist=[], iaOcupado=false, iaPasse="";
+// Anti-robô (26/11/2026): Cloudflare Turnstile invisível, carregado só quando a pessoa abre "Tirar uma dúvida".
+// A 1ª pergunta leva o token; o servidor devolve um passe de 30 min usado nas próximas.
+const TS_SITEKEY="0x4AAAAAAGUJ6g0IBAQBKzm1";
+let tsCarga=null, tsId=null, tsEspera=null;
+function tsCarregar(){
+  if(tsCarga) return tsCarga;
+  tsCarga=new Promise((ok,erro)=>{ const s=document.createElement("script"); s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async=true;
+    s.onload=()=>ok(); s.onerror=()=>{ tsCarga=null; erro(new Error("turnstile")); }; document.head.appendChild(s); });
+  return tsCarga;
+}
+async function tsToken(){
+  try{ await tsCarregar(); }catch(e){ return ""; }
+  if(!window.turnstile) return "";
+  return new Promise(ok=>{
+    let feito=false, to=null;
+    const fim=t=>{ if(feito) return; feito=true; clearTimeout(to); tsEspera=null; ok(t||""); };
+    to=setTimeout(()=>fim(""),15000); tsEspera=fim;
+    try{
+      if(tsId===null){ const d=document.createElement("div"); d.style.cssText="position:fixed;bottom:0;left:0;z-index:2147483647"; document.body.appendChild(d);
+        tsId=turnstile.render(d,{sitekey:TS_SITEKEY,execution:"execute",appearance:"interaction-only",language:"pt-br",
+          callback:t=>tsEspera&&tsEspera(t),"error-callback":()=>{ tsEspera&&tsEspera(""); return true; }}); }
+      else turnstile.reset(tsId);
+      turnstile.execute(tsId);
+    }catch(e){ fim(""); }
+  });
+}
+async function chamarIA(){
+  for(let tentativa=0;tentativa<2;tentativa++){
+    const pedido={mensagens:iaHist.slice(-8)};
+    if(iaPasse) pedido.ticket=iaPasse; else pedido.turnstile=await tsToken();
+    let r=null;
+    try{ const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),20000);
+      const res=await fetch(IA_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pedido),signal:ctl.signal});
+      clearTimeout(to); r=await res.json().catch(()=>null); }catch(e){}
+    if(r&&r.ticket) iaPasse=r.ticket;
+    if(r&&r.renovar&&tentativa===0){ iaPasse=""; continue; }
+    return r;
+  }
+  return null;
+}
+function modoIA(){ ia=true; iaHist=[]; tsCarregar().catch(()=>{}); botDiz("Pode perguntar! Sei tudo sobre os imóveis do site, financiamento e construção.",()=>{ entrada(true,"Escreva sua dúvida…"); addOpcoes([["Voltar ao início",()=>{ ia=false; menu(); }]]); }); }
 async function perguntarIA(v){
   if(iaOcupado) return; iaOcupado=true;
   corpo.querySelectorAll(".opcoes").forEach(o=>o.remove());
   addMsg(v,"eu"); iaHist.push({role:"user",content:v.slice(0,600)});
   const t=document.createElement("div"); t.className="digitando"; t.innerHTML="<span></span><span></span><span></span>"; corpo.appendChild(t); rolar();
-  let r=null;
-  try{ const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),20000);
-    const res=await fetch(IA_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensagens:iaHist.slice(-8)}),signal:ctl.signal});
-    clearTimeout(to); if(res.ok) r=await res.json(); }catch(e){}
+  const r=await chamarIA();
   t.remove(); iaOcupado=false;
   const txt=(r&&r.resposta)||"Agora não consegui responder. Fale com o Marcio no WhatsApp!";
   addMsg(txt); iaHist.push({role:"assistant",content:txt});

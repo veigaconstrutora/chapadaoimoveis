@@ -1,0 +1,13 @@
+// Chat de IA do site (worker "chapadao-ia"). Publicar a partir desta pasta:
+//   npx wrangler deploy -c cloudflare/wrangler.jsonc
+// Segredos (nunca neste arquivo): TURNSTILE_SECRET e TICKET_KEY, com `wrangler secret put`.
+// Voltar à versão anterior: npx wrangler rollback --name chapadao-ia
+{
+  "name": "chapadao-ia",
+  "main": "ia-worker.js",
+  "compatibility_date": "2026-11-19",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true },
+  "keep_vars": true
+}

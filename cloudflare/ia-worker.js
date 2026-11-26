@@ -1,11 +1,51 @@
 // IA do site chapadaoimoveis.com.br — roda no Cloudflare Workers (plano grátis)
 // Precisa de um "binding" de Workers AI chamado AI.
+// Proteção anti-robô (26/11/2026): Cloudflare Turnstile invisível. Segredos (wrangler secret put):
+//   TURNSTILE_SECRET  chave secreta do widget "Chat IA - Chapadao Imoveis"
+//   TICKET_KEY        texto aleatório que assina o "passe" de 30 minutos da conversa
+// A 1ª mensagem leva o token do Turnstile; o servidor confere e devolve um passe (ligado ao IP),
+// que vale para as próximas mensagens. Passe vencido ou IP trocado: { renovar: true } e o site
+// pede um token novo, sem a pessoa perceber.
 const SITE = "https://chapadaoimoveis.com.br";
 const ORIGENS = [SITE, "https://www.chapadaoimoveis.com.br"];
 const MODELO = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const MODELO_RESERVA = "@cf/meta/llama-3.1-8b-instruct";
 const LIMITE = 20;            // mensagens por pessoa a cada 10 minutos
 const janela = new Map();
+const PASSE_MS = 30 * 60 * 1000;
+const HOSTS = ORIGENS.map(o => new URL(o).hostname);
+const enc = new TextEncoder();
+
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const deB64url = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const chave = segredo => crypto.subtle.importKey("raw", enc.encode(segredo), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+
+async function criarPasse(env, ip) {
+  const vence = String(Date.now() + PASSE_MS);
+  const assinatura = await crypto.subtle.sign("HMAC", await chave(env.TICKET_KEY), enc.encode(vence + "|" + ip));
+  return vence + "." + b64url(assinatura);
+}
+
+async function passeValido(env, ip, passe) {
+  if (typeof passe !== "string" || passe.length > 200) return false;
+  const [vence, assinatura] = passe.split(".");
+  if (!/^\d{13}$/.test(vence || "") || !assinatura || Number(vence) < Date.now() || Number(vence) > Date.now() + PASSE_MS) return false;
+  try {
+    return await crypto.subtle.verify("HMAC", await chave(env.TICKET_KEY), deB64url(assinatura), enc.encode(vence + "|" + ip));
+  } catch { return false; }
+}
+
+async function turnstileOk(env, token, ip) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const f = new FormData();
+  f.append("secret", env.TURNSTILE_SECRET); f.append("response", token);
+  if (ip !== "?") f.append("remoteip", ip);
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: f });
+    const d = await r.json();
+    return d.success === true && HOSTS.includes(d.hostname);
+  } catch { return false; }
+}
 
 function cors(origem) {
   return {
@@ -84,10 +124,21 @@ export default {
     if (req.method !== "POST") return json({ erro: "use POST" }, 405, h);
     if (!ORIGENS.includes(origem)) return json({ erro: "origem não permitida" }, 403, h);
     const ip = req.headers.get("CF-Connecting-IP") || "?";
-    if (limitar(ip)) return json({ resposta: "Você mandou muitas mensagens seguidas. Fale direto com o Marcio no WhatsApp! [WHATSAPP]" }, 200, h);
+    if (limitar(ip)) return json({ resposta: "Você mandou muitas mensagens seguidas. Fale direto com o Marcio no WhatsApp!", whatsapp: true }, 200, h);
 
     let corpo;
     try { corpo = await req.json(); } catch { return json({ erro: "json inválido" }, 400, h); }
+    if (!corpo || typeof corpo !== "object") return json({ erro: "json inválido" }, 400, h);
+
+    // Anti-robô: passe válido, ou token do Turnstile conferido (que gera um passe novo).
+    if (!env.TURNSTILE_SECRET || !env.TICKET_KEY) return json({ resposta: "O atendimento automático está em manutenção. Fale com o Marcio no WhatsApp!", whatsapp: true }, 503, h);
+    let passe = null;
+    if (!(await passeValido(env, ip, corpo.ticket))) {
+      if (!(await turnstileOk(env, corpo.turnstile, ip))) {
+        return json({ renovar: true, resposta: "Não consegui confirmar a conexão. Tente de novo ou fale com o Marcio no WhatsApp!", whatsapp: true }, 403, h);
+      }
+      passe = await criarPasse(env, ip);
+    }
     const historico = (Array.isArray(corpo.mensagens) ? corpo.mensagens : [])
       .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
       .slice(-8).map(m => ({ role: m.role, content: m.content.slice(0, 600) }));
@@ -103,8 +154,9 @@ export default {
         if (texto) break;
       } catch (e) { /* tenta o modelo reserva */ }
     }
-    if (!texto) return json({ resposta: "Agora não consegui responder. Fale com o Marcio no WhatsApp! [WHATSAPP]" }, 200, h);
+    const extra = passe ? { ticket: passe } : {};
+    if (!texto) return json({ resposta: "Agora não consegui responder. Fale com o Marcio no WhatsApp!", whatsapp: true, ...extra }, 200, h);
     const whatsapp = texto.includes("[WHATSAPP]");
-    return json({ resposta: texto.replace(/\[WHATSAPP\]/g, "").trim(), whatsapp }, 200, h);
+    return json({ resposta: texto.replace(/\[WHATSAPP\]/g, "").trim(), whatsapp, ...extra }, 200, h);
   },
 };
